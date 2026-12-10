@@ -40,7 +40,8 @@ let discardExcluded exclusionPatterns libTagList : Result<LibraryTags nlist, Com
             |> List.concat
             |> List.exists (fun artist -> Regex.IsMatch(artist, artistPattern, rgxOptions))
 
-        let titleStartsWith pattern = Regex.IsMatch(tags.Title, pattern, rgxOptions)
+        let titleStartsWith pattern =
+            Regex.IsMatch(tags.Title, pattern, rgxOptions)
 
         let checkIfExcluded = function
             | ArtistTitlePair (a, t) -> containsArtist a && titleStartsWith t
