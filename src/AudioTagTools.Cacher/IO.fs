@@ -16,7 +16,7 @@ let private supportedAudioExtensions =
 
 let private isSupportedAudioFile (fileInfo: FileInfo) =
     supportedAudioExtensions
-    |> List.exists (String.equalIgnoreCase fileInfo.Extension)
+    |> List.exists (String.equals' fileInfo.Extension)
 
 let getFileInfos (dir: DirectoryInfo) : Result<FileInfo nseq, CommandError> =
     try

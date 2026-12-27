@@ -11,10 +11,10 @@ open FSharpPlus
 
 let private run args : Result<unit, CommandError> =
     monad {
-        let! mediaDir, tagLibFile = validate args
+        let! (mediaDir, tagLibFile) = validate args
         let! files = getFileInfos mediaDir
         let! tagLibMap = createTagLibMap tagLibFile
-        let! newJson = files |> generateJson tagLibMap
+        let! newJson = generateJson tagLibMap files
 
         let _ =
             backUpFile tagLibFile
@@ -23,7 +23,7 @@ let private run args : Result<unit, CommandError> =
 
         do!
             newJson
-            |> File.writeText' tagLibFile
+            |>  File.writeText' tagLibFile
             |-- fun _ -> printfn $"Wrote new file \"%O{tagLibFile}\"."
             |!! FileWriteError
     }

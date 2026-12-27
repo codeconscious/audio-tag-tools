@@ -22,8 +22,8 @@ let private run args : Result<unit, CommandError> =
 
         let! duplicates =
            libTags
-           |- printCount "Total file count:    "
-           |> discardExcluded settings.ExclusionPatterns
+           |-  printCount "Total file count:    "
+           |>  discardExcluded settings.ExclusionPatterns
            |-- printCount "Filtered file count: "
            |>> findDuplicates settings
            |-- printDuplicates

@@ -19,10 +19,10 @@ let private run args : Result<unit, CommandError> =
     monad {
         let! tagLibFile, genreFile = validate args
 
-        let! oldGenres = genreFile |> readGenres |-- printOldSummary
-        let! tagJson = tagLibFile |> File.readText' |>> Json |!! FileReadError
-        let! tags = tagJson |> parseJsonToNonEmptyTags |-- printTagCount |!! TagParseError
-        let! newGenres = tags |> generateGenreData separator
+        let! oldGenres = readGenres genreFile |-- printOldSummary
+        let! tagJson = File.readText' tagLibFile |!! FileReadError |>> Json
+        let! tags = parseJsonToNonEmptyTags tagJson  |!! TagParseError |-- printTagCount
+        let! newGenres = generateGenreData separator tags
 
         printChanges String.formatInt oldGenres newGenres
 
