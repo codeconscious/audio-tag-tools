@@ -12,10 +12,11 @@ open FSharpPlus
 
 let private run args : Result<unit, CommandError> =
     monad {
-        let! settingsFile, tagLibFile = validate args
+        let! (settingsFile, tagLibFile) = validate args
 
-        let! settings = settingsFile |> File.readText' |!! FileReadError >>= (Json >> parseToSettings)
-        let! libTags  = tagLibFile   |> File.readText' |!! FileReadError >>= (Json >> parseToTags)
+        let readToJson file = File.readText' file |!! FileReadError >>= lmap Json Ok
+        let! settings = readToJson settingsFile >>= parseToSettings
+        let! libTags  = readToJson tagLibFile   >>= parseToTags
 
         printSummary settings
 
@@ -27,7 +28,7 @@ let private run args : Result<unit, CommandError> =
            |>> findDuplicates settings
            |-- printDuplicates
 
-        return! duplicates |> savePlaylist settings
+        return! savePlaylist settings duplicates
     }
 
 let start args : Result<string, string> =
